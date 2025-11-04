@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: microservice3
+  boot:
+    admin:
+      client:
+        url: http://localhost:8080
+  zipkin:
+    base-url: http://localhost:9411
+
+server:
+  port: 8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: house.docker.internal      # 👈 force hostname
+    prefer-ip-address: false             # use hostname, not IP
+    instance-id: ${eureka.instance.hostname}:${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

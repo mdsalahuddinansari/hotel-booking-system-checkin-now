@@ -1,0 +1,7 @@
+package com.bookingservice.controller;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface BookingDateRepository extends JpaRepository<T, ID> {
+
+}

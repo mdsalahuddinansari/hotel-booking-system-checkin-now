@@ -1,0 +1,5 @@
+package com.propertyservice.repository;
+
+public class RoomAvailabilityRepository {
+
+}

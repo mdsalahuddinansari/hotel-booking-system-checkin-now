@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: microservice3   # 👈 must match what API Gateway uses (lb://microservice3)
+
+  boot:
+    admin:
+      client:
+        url: http://localhost:8080   # Spring Boot Admin (optional)
+
+  zipkin:
+    base-url: http://localhost:9411  # For distributed tracing
+
+server:
+  port: 8085   # Microservice3 runs on port 8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka  # Eureka server URL
+  instance:
+    hostname: house.docker.internal   # 👈 forces hostname instead of IP
+    prefer-ip-address: false
+    instance-id: ${eureka.instance.hostname}:${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"   # expose all actuator endpoints

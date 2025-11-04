@@ -1,0 +1,45 @@
+package com.bookingservice.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bookingservice.client.PropertyClient;
+import com.bookingservice.dto.APIResponse;
+import com.bookingservice.dto.BookingDto;
+import com.bookingservice.dto.PropertyDto;
+import com.bookingservice.dto.RoomAvailability;
+import com.bookingservice.dto.Rooms;
+
+@RestController
+@RequestMapping("/api/v1/booking")
+public class BookingController {
+
+	
+	@Autowired
+	private PropertyClient propertyClient;
+	
+	@PostMapping("/add-to-cart")
+	public APIResponse<List<String>> cart(@RequestBody BookingDto bookingDto) {
+APIResponse<List<String>> apiResponse = new APIResponse<>();
+		
+		List<String> messages = new ArrayList<>();
+		
+		APIResponse<PropertyDto> response = propertyClient.getPropertyById(bookingDto.getPropertyId());
+
+		APIResponse<Rooms> roomType = propertyClient.getRoomType(bookingDto.getRoomId());
+		
+		APIResponse<List<RoomAvailability>> totalRoomsAvailable = propertyClient.getTotalRoomsAvailable(bookingDto.getRoomAvailabilityId());
+		
+		List<RoomAvailability> availableRooms = totalRoomsAvailable.getData();
+		return null;
+	
+	}
+	
+	}
+

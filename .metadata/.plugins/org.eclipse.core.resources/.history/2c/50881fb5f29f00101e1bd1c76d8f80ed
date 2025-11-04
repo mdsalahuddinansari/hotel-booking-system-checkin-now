@@ -1,0 +1,42 @@
+server:
+  port: 5555   # Gateway will run on port 5555
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: microservice-api-1
+          uri: lb://MICROSERVICE-1
+          predicates:
+            - Path=/micro1/**
+          filters:
+            - RewritePath=/micro1/(?<segment>.*), /${segment}
+
+        - id: microservice-api-3
+          uri: lb://MICROSERVICE3
+          predicates:
+            - Path=/micro3/**
+          filters:
+            - RewritePath=/micro3/(?<segment>.*), /${segment}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    health-check-url-path: /actuator/health   # ✅ tell Eureka to use actuator
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

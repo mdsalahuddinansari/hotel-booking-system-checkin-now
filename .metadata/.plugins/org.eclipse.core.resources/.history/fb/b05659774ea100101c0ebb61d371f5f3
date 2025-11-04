@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            # Route for Microservice 1
+            - id: microservice-api-1
+              uri: lb://MICROSERVICE-1
+              predicates:
+                - Path=/micro1/**
+              filters:
+                - RewritePath=/micro1/(?<segment>.*), /${segment}
+
+            # Route for Microservice 3
+            - id: microservice-api-3
+              uri: lb://MICROSERVICE3
+              predicates:
+                - Path=/micro3/**
+              filters:
+                - RewritePath=/micro3/(?<segment>.*), /${segment}
+
+server:
+  port: 5555
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true       # Register using IP instead of hostname
+    ip-address: 127.0.0.1        # Change to container IP if in Docker
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  health:
+    diskspace:
+      enabled: true

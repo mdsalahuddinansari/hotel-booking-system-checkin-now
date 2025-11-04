@@ -1,0 +1,5 @@
+package com.bookingservice.entity;
+
+public class BookingDate {
+
+}

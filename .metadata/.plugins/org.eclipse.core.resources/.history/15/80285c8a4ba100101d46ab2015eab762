@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: api-gateway
+
+server:
+  port: 5555
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  health:
+    diskspace:
+      enabled: true
+
+cloud:
+  gateway:
+    discovery:
+      locator:
+        enabled: true
+
+    routes:
+      - id: microservice-api-1
+        uri: lb://MICROSERVICE-1
+        predicates:
+          - Path=/micro1/**
+        filters:
+          # Escape ${segment} to prevent YAML from treating it as an environment variable
+          - RewritePath=/micro1/(?<segment>.*), /$\{segment}
+
+      - id: microservice-api-3
+        uri: lb://MICROSERVICE3
+        predicates:
+          - Path=/micro3/**
+        filters:
+          - RewritePath=/micro3/(?<segment>.*), /$\{segment}

@@ -1,0 +1,23 @@
+server:
+  port: 5555
+
+spring:
+  application:
+    name: api-gateway2
+
+  cloud:
+    gateway:
+      routes:
+        - id: api-gateway2
+          uri: lb://AUTHSERVICE
+          predicates:
+            - Path=/auth/**         # matches /auth/...
+          filters:
+            - RewritePath=/auth/(?<segment>.*), /${segment}   # removes only /auth prefix
+
+         - id: propertyservice-api
+          uri: lb://PROPERTYSERVICE
+          predicates:
+            - Path=/property/**
+          filters:
+            - RewritePath=/property/(?<segment>.*), /${segment}

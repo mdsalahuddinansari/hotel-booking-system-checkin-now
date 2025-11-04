@@ -1,0 +1,23 @@
+package com.bookingservice.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bookingservice.client.PropertyClient;
+import com.bookingservice.dto.APIResponse;
+
+@RestController
+@RequestMapping("/api/v1/booking")
+public class BookingController {
+
+	
+	@Autowired
+	private PropertyClient propertyClient;
+	
+	@PostMapping("/add-to-cart")
+	public APIResponse<List<String>> cart(@RequestBody BookingDto bookingDto) {
+	
+	}
